@@ -19,10 +19,19 @@ export default function Credits() {
         <ul className="!list-none !pl-0 grid grid-cols-1 gap-x-8 sm:grid-cols-2">
           {list.map((p) => (
             <li key={p.key} className="border-b border-line/70 py-2 text-[13px]">
-              <a href={pexelsUrl(p.pexelsId)} target="_blank" rel="noopener noreferrer" className="hover:underline">
-                {p.alt}
-              </a>
-              <span className="block text-[11px] text-muted">Pexels #{p.pexelsId}</span>
+              {p.pexelsId > 0 ? (
+                <>
+                  <a href={pexelsUrl(p.pexelsId)} target="_blank" rel="noopener noreferrer" className="hover:underline">
+                    {p.alt}
+                  </a>
+                  <span className="block text-[11px] text-muted">Pexels #{p.pexelsId}</span>
+                </>
+              ) : (
+                <>
+                  <span>{p.alt}</span>
+                  <span className="block text-[11px] text-muted">Unsplash photography</span>
+                </>
+              )}
             </li>
           ))}
         </ul>

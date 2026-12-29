@@ -16,8 +16,8 @@ export default function Contact() {
     <section id="contact" aria-labelledby="contact-title" className="bg-sand/60">
       <div className="mx-auto grid grid-cols-1 max-w-[1440px] lg:grid-cols-[1fr_1.1fr]">
         <div className="relative hidden min-h-[460px] overflow-hidden lg:block">
-          <Img photo="cp-beach" sizes="45vw" className="absolute inset-0 object-[40%_center]" />
-          <div className="absolute inset-0 bg-gradient-to-t from-night/70 via-transparent to-transparent" />
+          <Img photo="gen-goa-sunset" sizes="45vw" className="absolute inset-0 object-[50%_center]" />
+          <div className="absolute inset-0 bg-gradient-to-t from-night/80 via-night/15 to-transparent" />
           <p className="absolute right-10 bottom-9 left-10 font-serif text-[30px] leading-tight text-white italic">“Every love story deserves to be told beautifully.”</p>
         </div>
 

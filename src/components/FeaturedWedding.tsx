@@ -33,7 +33,7 @@ export default function FeaturedWedding() {
             <Link
               key={photo}
               to={`${storyUrl}#chapter-${i === 2 ? 'details' : i === 3 ? 'candid' : 'ceremony'}`}
-              className={`group relative aspect-[3/4] overflow-hidden bg-white/5 lg:aspect-auto ${i === 3 ? 'hidden lg:block' : ''}`}
+              className={`group relative aspect-[3/4] overflow-hidden rounded-xl bg-white/5 ring-1 ring-white/10 transition-all duration-500 hover:-translate-y-0.5 hover:ring-gold/50 lg:aspect-auto ${i === 3 ? 'hidden lg:block' : ''}`}
               aria-label={`Open ${story.couple} story`}
             >
               <Img photo={photo} sizes="(min-width: 1024px) 15vw, 33vw" className="zoom-img absolute inset-0" />

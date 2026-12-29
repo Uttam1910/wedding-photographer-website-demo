@@ -24,7 +24,7 @@ export default function Instagram() {
         <ul className="grid grid-cols-3 gap-1.5 sm:grid-cols-6 sm:gap-2">
           {instagramFeed.map((photo, i) => (
             <li key={photo}>
-              <button type="button" onClick={() => setIndex(i)} className="group relative block aspect-square w-full overflow-hidden bg-sand" aria-label={`Open Instagram photo ${i + 1}`}>
+              <button type="button" onClick={() => setIndex(i)} className="group relative block aspect-square w-full overflow-hidden rounded-xl bg-sand shadow-sm transition-transform duration-300 hover:-translate-y-0.5" aria-label={`Open Instagram photo ${i + 1}`}>
                 <Img photo={photo} sizes="(min-width: 640px) 12vw, 33vw" className="zoom-img" />
                 <span className="absolute inset-0 grid place-items-center bg-black/0 text-white opacity-0 transition group-hover:bg-black/30 group-hover:opacity-100">
                   <InstagramIcon className="h-5 w-5" />

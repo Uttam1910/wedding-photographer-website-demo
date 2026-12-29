@@ -1,3 +1,10 @@
 import type { PhotoKey } from './images'
 
-export const instagramFeed: PhotoKey[] = ['am-garland', 'ev-haldi-petals', 'eng-bokeh-2', 'bride-palms-2', 'pw-umbrella', 'vr-bride-3']
+export const instagramFeed: PhotoKey[] = [
+  'gen-palace-shadow',
+  'gen-udaipur-balcony',
+  'gen-goa-sunset',
+  'gen-crimson-veil',
+  'gen-goa-pool',
+  'gen-dupatta-shadow',
+]

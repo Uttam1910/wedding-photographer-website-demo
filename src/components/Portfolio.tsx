@@ -163,15 +163,15 @@ export default function Portfolio({ filter, onFilterChange }: PortfolioProps) {
           <h2 id="gallery-title" className="sr-only">
             Portfolio gallery
           </h2>
-          <div role="group" aria-label="Filter portfolio by category" className="no-scrollbar -mx-5 flex gap-1 overflow-x-auto px-5 sm:mx-0 sm:flex-wrap sm:px-0">
+          <div role="group" aria-label="Filter portfolio by category" className="no-scrollbar -mx-5 flex gap-1.5 overflow-x-auto px-5 sm:mx-0 sm:flex-wrap sm:px-0">
             {tabs.map((t) => (
               <button
                 key={t.id}
                 type="button"
                 aria-pressed={filter === t.id}
                 onClick={() => changeFilter(t.id)}
-                className={`shrink-0 border px-4 py-2 text-[12px] tracking-[0.12em] uppercase transition-colors ${
-                  filter === t.id ? 'border-ink bg-ink text-ivory' : 'border-transparent text-muted hover:border-line hover:text-ink'
+                className={`shrink-0 rounded-full border px-4 py-2 text-[11px] font-medium tracking-[0.12em] uppercase transition-all duration-300 ${
+                  filter === t.id ? 'border-ink bg-ink text-ivory shadow-sm' : 'border-line/70 text-muted hover:border-ink/40 hover:text-ink'
                 }`}
               >
                 {t.label}
@@ -187,16 +187,19 @@ export default function Portfolio({ filter, onFilterChange }: PortfolioProps) {
         <div className="@container mt-5">
           <ul className="gallery-grid grid grid-flow-dense grid-cols-2 gap-2 md:grid-cols-3 md:gap-3 lg:grid-cols-4">
             {visible.map((item, i) => (
-              <li key={`${filter}-${item.photo}`} className={`${spans[i]} animate-fade-in`} style={{ animationDelay: `${(i % PAGE) * 35}ms` }}>
-                <button type="button" onClick={() => setLightbox(i)} className="group relative block h-full w-full overflow-hidden bg-sand" aria-label={`Open photo: ${item.caption}`}>
+              <li key={`${filter}-${item.photo}`} className={`${spans[i]} animate-tile-reveal`} style={{ animationDelay: `${(i % PAGE) * 45}ms` }}>
+                <button type="button" onClick={() => setLightbox(i)} className="group relative block h-full w-full overflow-hidden rounded-xl bg-sand shadow-sm transition-shadow duration-500 hover:shadow-lg" aria-label={`Open photo: ${item.caption}`}>
                   <Img
                     photo={item.photo}
                     sizes={spans[i].includes('col-span-2') ? '(min-width: 1024px) 50vw, 100vw' : '(min-width: 1024px) 25vw, 50vw'}
                     className={`zoom-img ${photos[item.photo].orientation === 'portrait' && spans[i].includes('col-span-2') ? 'object-[center_25%]' : ''}`}
                   />
-                  <span className="pointer-events-none absolute inset-0 flex items-end justify-between bg-gradient-to-t from-black/60 via-black/0 to-transparent p-3 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
-                    <span className="text-left font-serif text-[17px] text-white italic">{item.caption}</span>
-                    <Expand className="h-4 w-4 shrink-0 text-white/80" strokeWidth={1.5} />
+                  <span className="pointer-events-none absolute inset-0 flex items-end justify-between bg-gradient-to-t from-black/70 via-black/15 to-transparent p-3.5 opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100">
+                    <span className="translate-y-2 text-left transition-transform duration-500 group-hover:translate-y-0">
+                      {item.tradition && <span className="block text-[10px] font-medium tracking-[0.2em] text-gold uppercase">{item.tradition}</span>}
+                      <span className="block font-serif text-[17px] text-white italic">{item.caption}</span>
+                    </span>
+                    <Expand className="h-4 w-4 shrink-0 text-white/80 transition-transform duration-300 group-hover:scale-110" strokeWidth={1.5} />
                   </span>
                 </button>
               </li>

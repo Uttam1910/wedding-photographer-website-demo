@@ -32,7 +32,7 @@ export default function Testimonials() {
           </button>
           <ul className="grid min-w-0 flex-1 gap-3" style={{ gridTemplateColumns: `repeat(${perView}, minmax(0, 1fr))` }} aria-live="polite">
             {visible.map((t, k) => (
-              <li key={`${t.id}-${k}`} className="animate-fade-in flex flex-col border border-line/80 bg-white p-5" aria-roledescription="slide" aria-label={`${((start + k) % n) + 1} of ${n}`}>
+              <li key={`${t.id}-${k}`} className="animate-fade-in flex flex-col rounded-2xl border border-line/80 bg-white p-5 shadow-sm transition-shadow duration-300 hover:shadow-md" aria-roledescription="slide" aria-label={`${((start + k) % n) + 1} of ${n}`}>
                 <blockquote className="flex-1 text-[13px] leading-relaxed text-ink/85">“{t.quote}”</blockquote>
                 <div className="mt-4 flex gap-0.5 text-gold" aria-label={`${t.rating} out of 5 stars`} role="img">
                   {Array.from({ length: 5 }, (_, i) => (

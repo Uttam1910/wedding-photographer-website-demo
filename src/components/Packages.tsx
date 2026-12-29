@@ -27,12 +27,12 @@ export default function Packages() {
               as="li"
               key={pkg.id}
               delay={i * 90}
-              className={`relative flex w-[78%] shrink-0 snap-center flex-col border bg-white sm:w-[46%] md:w-auto ${
-                pkg.popular ? 'border-gold shadow-[0_18px_40px_-28px_rgba(90,60,20,0.55)]' : 'border-line'
+              className={`relative flex w-[78%] shrink-0 snap-center flex-col overflow-hidden rounded-2xl border bg-white transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg sm:w-[46%] md:w-auto ${
+                pkg.popular ? 'border-gold shadow-[0_18px_40px_-24px_rgba(168,130,62,0.55)]' : 'border-line/80 shadow-sm'
               }`}
             >
               {pkg.popular && (
-                <span className="absolute -top-3 left-1/2 z-10 -translate-x-1/2 bg-gold px-3 py-1 text-[10px] font-medium tracking-[0.2em] text-night uppercase">
+                <span className="absolute top-3 right-3 z-10 rounded-full bg-gold px-3 py-1 text-[10px] font-medium tracking-[0.2em] text-night uppercase shadow-sm">
                   Popular
                 </span>
               )}

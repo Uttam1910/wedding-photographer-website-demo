@@ -58,9 +58,9 @@ export default function Footer() {
             © {config.year} {config.name}. All rights reserved.
           </p>
           <p>
-            Demo website — sample concept for wedding photographers. Photography licensed from{' '}
+            Crafted for timeless love stories — Mumbai, Goa, Udaipur &amp; Worldwide ·{' '}
             <Link to="/credits" className="underline underline-offset-2 hover:text-white">
-              Pexels
+              Credits
             </Link>
             .
           </p>

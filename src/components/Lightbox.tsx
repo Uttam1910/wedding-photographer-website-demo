@@ -1,5 +1,5 @@
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
-import { useCallback, useEffect, useRef } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { imgSrc, photos, type PhotoKey } from '../data/images'
 import { useModal } from '../hooks/useModal'
@@ -21,10 +21,12 @@ export default function Lightbox({ items, index, onClose, onIndexChange, label =
   const open = index !== null && items.length > 0
   const ref = useModal<HTMLDivElement>(open, onClose)
   const touch = useRef<{ x: number; y: number } | null>(null)
+  const [dir, setDir] = useState<'next' | 'prev'>('next')
 
   const go = useCallback(
     (delta: number) => {
       if (index === null) return
+      setDir(delta >= 0 ? 'next' : 'prev')
       onIndexChange((index + delta + items.length) % items.length)
     },
     [index, items.length, onIndexChange],
@@ -87,7 +89,7 @@ export default function Lightbox({ items, index, onClose, onIndexChange, label =
           key={item.photo}
           src={imgSrc(item.photo, 'lg')}
           alt={meta.alt}
-          className="animate-fade-in max-h-full max-w-full object-contain select-none"
+          className={`${dir === 'next' ? 'animate-lightbox-next' : 'animate-lightbox-prev'} max-h-full max-w-full object-contain select-none`}
           draggable={false}
         />
         {items.length > 1 && (

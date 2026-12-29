@@ -2,15 +2,15 @@
 
 /* Brand palette — defaults mirror src/config/photographer.ts, which overrides them at startup. */
 :root {
-  --brand-ivory: #f6f1ea;
-  --brand-sand: #ede4d6;
-  --brand-ink: #1d1915;
-  --brand-night: #15110d;
-  --brand-gold: #c3a06a;
-  --brand-gold-deep: #9c7a45;
-  --brand-brown: #5b4632;
-  --brand-muted: #766a5d;
-  --brand-line: #ddd1bf;
+  --brand-ivory: #faf7f2;
+  --brand-sand: #efe7da;
+  --brand-ink: #14110f;
+  --brand-night: #0b0908;
+  --brand-gold: #d6b26e;
+  --brand-gold-deep: #a8823e;
+  --brand-brown: #4f3d2b;
+  --brand-muted: #6e6358;
+  --brand-line: #e4d9c8;
 }
 
 @theme inline {
@@ -62,16 +62,16 @@
     @apply font-serif leading-[0.98] font-medium;
   }
   .btn {
-    @apply inline-flex min-h-11 items-center justify-center gap-2 px-6 text-[13px] font-medium tracking-[0.06em] transition-colors duration-300 disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-7 text-[12px] font-medium tracking-[0.1em] uppercase transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-60;
   }
   .btn-gold {
-    @apply bg-gold text-night hover:bg-[#d4b580];
+    @apply bg-gold text-night shadow-[0_8px_30px_rgba(214,178,110,0.3)] hover:-translate-y-0.5 hover:bg-[#e3c382] hover:shadow-[0_12px_36px_rgba(214,178,110,0.45)];
   }
   .btn-outline-light {
-    @apply border border-white/70 text-white hover:border-white hover:bg-white hover:text-night;
+    @apply border border-white/45 bg-white/10 text-white backdrop-blur-md hover:-translate-y-0.5 hover:border-white hover:bg-white hover:text-night;
   }
   .btn-outline-dark {
-    @apply border border-ink/70 text-ink hover:bg-ink hover:text-ivory;
+    @apply border border-ink/60 text-ink hover:-translate-y-0.5 hover:bg-ink hover:text-ivory;
   }
   .link-arrow {
     @apply inline-flex items-center gap-2 text-[13px] font-medium tracking-[0.04em] underline-offset-4 hover:underline;
@@ -89,11 +89,15 @@
 
 /* Image hover zoom used by gallery tiles and cards */
 .zoom-img {
-  transition: transform 900ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition:
+    transform 1100ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 900ms ease;
+  will-change: transform;
 }
 .group:hover .zoom-img,
 .group:focus-visible .zoom-img {
-  transform: scale(1.045);
+  transform: scale(1.065);
+  filter: brightness(1.04) saturate(1.07);
 }
 
 /* Scroll reveal */
@@ -109,20 +113,116 @@
   transform: none;
 }
 
-/* Hero slide cross-fade with a gentle Ken Burns drift */
+/* Hero slide transitions: Crossfade, Silk Curtain, Iris Bloom + Ken Burns drift */
 .hero-slide {
   opacity: 0;
-  transition: opacity 1400ms ease;
+  z-index: 0;
+  pointer-events: none;
+}
+.hero-slide.is-prev {
+  opacity: 1;
+  z-index: 1;
 }
 .hero-slide.is-active {
   opacity: 1;
+  z-index: 2;
+  pointer-events: auto;
 }
+
+.hero-slide[data-transition='crossfade'] {
+  transition:
+    opacity 1300ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 1300ms cubic-bezier(0.22, 1, 0.36, 1);
+  filter: blur(8px);
+}
+.hero-slide[data-transition='crossfade'].is-active {
+  filter: blur(0px);
+}
+
+.hero-slide[data-transition='curtain'] {
+  clip-path: inset(0 0 0 100%);
+  transition:
+    clip-path 1250ms cubic-bezier(0.77, 0, 0.175, 1),
+    opacity 300ms ease;
+}
+.hero-slide[data-transition='curtain'].is-prev {
+  clip-path: inset(0 0 0 0);
+}
+.hero-slide[data-transition='curtain'].is-active {
+  clip-path: inset(0 0 0 0);
+}
+
+.hero-slide[data-transition='iris'] {
+  clip-path: circle(0% at 60% 48%);
+  transition:
+    clip-path 1350ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 300ms ease;
+}
+.hero-slide[data-transition='iris'].is-prev {
+  clip-path: circle(140% at 60% 48%);
+}
+.hero-slide[data-transition='iris'].is-active {
+  clip-path: circle(140% at 60% 48%);
+}
+
 .hero-slide img {
-  transform: scale(1.06);
-  transition: transform 8000ms linear;
+  transform: scale(1.08);
+  transition: transform 8000ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 .hero-slide.is-active img {
   transform: scale(1);
+}
+
+.hero-progress {
+  transform-origin: left center;
+  animation: film-progress 7000ms linear both;
+}
+
+@keyframes tile-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+.animate-tile-reveal {
+  animation: tile-reveal 650ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes lightbox-next {
+  from {
+    opacity: 0;
+    transform: translateX(28px) scale(0.97);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+@keyframes lightbox-prev {
+  from {
+    opacity: 0;
+    transform: translateX(-28px) scale(0.97);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+.animate-lightbox-next {
+  animation: lightbox-next 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.animate-lightbox-prev {
+  animation: lightbox-prev 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @keyframes fade-in {
@@ -180,9 +280,12 @@
     opacity: 1;
     transform: none;
   }
+  .hero-slide,
   .hero-slide img,
   .hero-slide.is-active img {
     transform: none;
+    filter: none;
+    clip-path: none;
   }
 }
 

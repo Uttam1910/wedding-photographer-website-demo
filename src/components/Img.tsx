@@ -9,16 +9,17 @@ interface ImgProps extends Omit<ImgHTMLAttributes<HTMLImageElement>, 'src' | 'al
   priority?: boolean
 }
 
-/** Responsive WebP image from the local photo registry. */
+/** Responsive WebP/JPG image from the local photo registry. */
 export default function Img({ photo, sizes = '(min-width: 1024px) 33vw, 50vw', alt, priority, className = '', ...rest }: ImgProps) {
   const meta = photos[photo]
+  const isSingle = meta.ext === 'jpg'
   const lgWidth = photo.startsWith('hero-') ? 2000 : meta.orientation === 'landscape' ? 1600 : 1067
   const smWidth = meta.orientation === 'landscape' ? 720 : 560
   return (
     <img
       src={imgSrc(photo, 'lg')}
-      srcSet={`${imgSrc(photo, 'sm')} ${smWidth}w, ${imgSrc(photo, 'lg')} ${lgWidth}w`}
-      sizes={sizes}
+      srcSet={isSingle ? undefined : `${imgSrc(photo, 'sm')} ${smWidth}w, ${imgSrc(photo, 'lg')} ${lgWidth}w`}
+      sizes={isSingle ? undefined : sizes}
       alt={alt ?? meta.alt}
       loading={priority ? 'eager' : 'lazy'}
       decoding={priority ? 'sync' : 'async'}

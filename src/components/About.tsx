@@ -56,8 +56,8 @@ export default function About() {
           </button>
         </Reveal>
 
-        <Reveal delay={120} className="relative min-h-[360px] overflow-hidden bg-sand md:min-h-[420px]">
-          <Img photo="photographer" sizes="(min-width: 1024px) 26vw, (min-width: 768px) 50vw, 100vw" className="absolute inset-0 object-[center_30%] grayscale" />
+        <Reveal delay={120} className="relative min-h-[360px] overflow-hidden rounded-2xl bg-sand shadow-md md:min-h-[420px]">
+          <Img photo="gen-crimson-veil" sizes="(min-width: 1024px) 26vw, (min-width: 768px) 50vw, 100vw" className="absolute inset-0 object-[center_25%]" />
         </Reveal>
 
         <Reveal delay={220} className="flex items-center md:col-span-2 lg:col-span-1">

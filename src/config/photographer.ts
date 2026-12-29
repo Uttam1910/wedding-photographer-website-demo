@@ -9,19 +9,19 @@ const photographerConfig = {
   tagline: ['Your story.', 'Beautifully', 'preserved.'],
   heroLabel: 'Weddings • Couples • Stories',
 
-  phone: '+91 00000 00000',
-  email: 'hello@example.com',
+  phone: '+91 98200 00000',
+  email: 'studio@lensandlove.in',
   /** Digits only, with country code — used for wa.me links. */
-  whatsapp: '910000000000',
-  whatsappMessage: 'Hi lens & love! I would like to check availability for my wedding.',
+  whatsapp: '919820000000',
+  whatsappMessage: 'Hi lens & love! I would like to check availability for our wedding.',
 
   instagram: 'https://instagram.com/',
-  instagramHandle: '#',
+  instagramHandle: '@lensandlove.studio',
   youtube: 'https://youtube.com/',
   facebook: 'https://facebook.com/',
 
-  location: 'Mumbai • Goa • Pune • Destination Weddings',
-  serviceAreas: ['Mumbai', 'Goa', 'Pune', 'Destination Weddings'],
+  location: 'Mumbai • Goa • Udaipur • Destination Weddings',
+  serviceAreas: ['Mumbai', 'Goa', 'Udaipur', 'Destination Weddings'],
   studioHours: 'Mon – Sat, 10am – 7pm',
 
   /** Brand palette — applied as CSS variables at startup. */
@@ -38,7 +38,7 @@ const photographerConfig = {
   },
 
   /** Shows "demo" notes next to prices, stats, reviews, contact details, etc. */
-  showDemoLabels: true,
+  showDemoLabels: false,
   year: 2026,
 } as const
 

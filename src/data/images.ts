@@ -11,13 +11,15 @@ export interface Photo {
   pexelsId: number
   orientation: Orientation
   alt: string
+  ext?: 'webp' | 'jpg'
 }
 
-const p = (key: string, pexelsId: number, orientation: Orientation, alt: string): Photo => ({
+const p = (key: string, pexelsId: number, orientation: Orientation, alt: string, ext?: 'webp' | 'jpg'): Photo => ({
   key,
   pexelsId,
   orientation,
   alt,
+  ext,
 })
 
 export const photos = {
@@ -104,6 +106,32 @@ export const photos = {
   'pw-lake': p('pw-lake', 31771914, 'portrait', 'Couple laughing together on the rocks beside a green lake'),
   'pw-river': p('pw-river', 32792634, 'landscape', 'Couple embracing by the river at golden hour'),
 
+  // Bespoke 35mm Film Editorial Couple Photography (Face-obscured & backlit)
+  'gen-palace-shadow': p('gen-palace-shadow', 0, 'landscape', 'Candid 35mm film photograph of an Indian couple in moody palace arch shadow, backless crimson lehenga and black bandhgala', 'jpg'),
+  'gen-goa-sunset': p('gen-goa-sunset', 0, 'landscape', 'Candid 35mm film photograph from behind of a couple embracing barefoot in the Goa surf at golden hour', 'jpg'),
+  'gen-udaipur-balcony': p('gen-udaipur-balcony', 0, 'portrait', '35mm film photograph from behind of a couple on a candlelit Udaipur balcony in backless crimson couture overlooking the lake', 'jpg'),
+  'gen-crimson-veil': p('gen-crimson-veil', 0, 'portrait', '35mm film close-up of a young Indian bride with a sheer crimson and gold veil across her eyes in warm shadow', 'jpg'),
+  'gen-goa-pool': p('gen-goa-pool', 0, 'landscape', '35mm film twilight photograph from behind of a couple in a candlelit Goa infinity pool in backless champagne silk', 'jpg'),
+  'gen-dupatta-shadow': p('gen-dupatta-shadow', 0, 'portrait', '35mm film portrait of a couple touching foreheads in soft backlit shadow beneath a sheer gold-bordered ivory dupatta', 'jpg'),
+  'gen-candlelit-hands': p('gen-candlelit-hands', 0, 'landscape', '35mm film close-up of a bride’s hennaed hand with gold and crimson bangles intertwined with the groom’s hand by candlelight', 'jpg'),
+  'gen-beach-walk': p('gen-beach-walk', 0, 'portrait', '35mm film portrait from behind of a barefoot couple walking hand in hand along the Goa shoreline in golden light', 'jpg'),
+  'gen-sangeet-dance': p('gen-sangeet-dance', 0, 'landscape', '35mm film night photograph of a couple dancing closely beneath jasmine and string lights at a palace sangeet', 'jpg'),
+  'gen-haldi-glow': p('gen-haldi-glow', 0, 'portrait', '35mm film portrait from behind of an Indian bride in a yellow-and-gold backless silk blouse surrounded by falling marigold petals', 'jpg'),
+  'gen-bridal-jhumka': p('gen-bridal-jhumka', 0, 'portrait', '35mm film close-up in moody window light of a bride in a deep-back crimson blouse, jasmine gajra and gold jhumka', 'jpg'),
+
+  // Glamorous Editorial Couple & Bridal Photography (Unsplash)
+  'glam-beach-embrace': p('glam-beach-embrace', 0, 'landscape', 'Young sun-kissed couple smiling and embracing on a turquoise ocean shore', 'jpg'),
+  'glam-waves-kiss': p('glam-waves-kiss', 0, 'landscape', 'Passionate couple kissing in crashing white ocean waves in white resort attire', 'jpg'),
+  'glam-cliff-bride': p('glam-cliff-bride', 0, 'landscape', 'High-fashion bride in a strapless gown beneath a dramatic ocean cliff with crashing waves', 'jpg'),
+  'glam-night-kiss': p('glam-night-kiss', 0, 'portrait', 'Backlit couple sharing an intimate kiss on the beach at night with golden city reflections', 'jpg'),
+
+  // Real Destination & Cultural Couple Photographs (Unsplash)
+  'real-landscape-couple': p('real-landscape-couple', 0, 'landscape', 'Young bride and groom walking hand in hand across a sunlit mountain ridge at golden hour', 'jpg'),
+  'real-european-wedding': p('real-european-wedding', 0, 'landscape', 'Bride holding a wildflower bouquet beside her groom in warm golden sunlight', 'jpg'),
+  'real-sunset-embrace': p('real-sunset-embrace', 0, 'portrait', 'Intimate golden-hour close-up of a young couple smiling with foreheads touching', 'jpg'),
+  'real-golden-field': p('real-golden-field', 0, 'portrait', 'Young bride in flowing white gown and groom in camel suit walking hand in hand on a sunlit hill', 'jpg'),
+  'real-ocean-sunset': p('real-ocean-sunset', 0, 'portrait', 'Bride and groom silhouetted hand in hand against a golden ocean sunset', 'jpg'),
+
   // Details & studio
   'rings-box': p('rings-box', 11473459, 'landscape', 'Pair of gold wedding bands in a red velvet ring box'),
   photographer: p('photographer', 13828111, 'portrait', 'Black and white portrait of a photographer holding her camera up to her eye'),
@@ -111,6 +139,10 @@ export const photos = {
 
 export type PhotoKey = keyof typeof photos
 
-export const imgSrc = (key: PhotoKey, size: 'sm' | 'lg' = 'lg') => `/images/${key}-${size}.webp`
+export const imgSrc = (key: PhotoKey, size: 'sm' | 'lg' = 'lg') => {
+  const meta = photos[key]
+  if (meta.ext === 'jpg') return `/images/${key}.jpg`
+  return `/images/${key}-${size}.webp`
+}
 
 export const pexelsUrl = (id: number) => `https://www.pexels.com/photo/${id}/`

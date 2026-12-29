@@ -28,7 +28,7 @@ export default function Films() {
         <ul className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 sm:-mx-8 sm:px-8 lg:mx-0 lg:grid lg:grid-cols-3 lg:overflow-visible lg:px-0">
           {films.map((film, i) => (
             <Reveal as="li" key={film.id} delay={i * 90} className="w-[78%] shrink-0 snap-center sm:w-[45%] lg:w-auto">
-              <button type="button" onClick={() => setActive(film)} className="group relative block aspect-[4/3.1] w-full overflow-hidden text-left" aria-label={`Play ${film.couple} — ${film.title}`}>
+              <button type="button" onClick={() => setActive(film)} className="group relative block aspect-[4/3.1] w-full overflow-hidden rounded-2xl ring-1 ring-white/10 text-left transition-all duration-500 hover:-translate-y-0.5 hover:ring-gold/50" aria-label={`Play ${film.couple} — ${film.title}`}>
                 <Img photo={film.cover} sizes="(min-width: 1024px) 20vw, 78vw" className="zoom-img" />
                 <span className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-black/10 transition-colors group-hover:via-black/20" />
                 <span className="absolute top-1/2 left-1/2 grid h-14 w-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-white/80 bg-black/25 backdrop-blur-sm transition duration-500 group-hover:scale-110 group-hover:bg-gold group-hover:text-night">
